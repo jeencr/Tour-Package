@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Stay</title>
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+{% include 'user_header.html' %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-success py-5 mb-5 hero-header">
+    <div class="container py-5 text-center">
+        <h1 class="display-4 text-white">Select Your Stay</h1>
+        <p class="fs-5 text-white">Choose the perfect stay for your trip</p>
+    </div>
+</div>
+
+<!-- Stay Cards -->
+<div class="container my-5">
+    <div class="row g-4">
+        {% for i in stays %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <img src="/static/media/{{ i.Image }}" class="card-img-top" alt="{{ i.Name }}" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title text-success">{{ i.Name }}</h5>
+                    <p class="mb-1"><strong>Provider:</strong> {{ i.Tour_provider.provider_name }}</p>
+                    <p class="mb-1"><strong>Destination:</strong> {{ i.Destination_id.destination }}</p>
+                    <p class="mb-1"><strong>Description:</strong> {{ i.stay_Description }}</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <a href="/myapp/select_transportation/{{ i.id }}/{{ i.Tour_provider_id }}/{{ des_id }}/" class="btn btn-success w-100">Select Transportation</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted">
+            No stays available right now.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+<!-- JS -->
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+
+</body>
+</html>

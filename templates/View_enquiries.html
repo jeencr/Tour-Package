@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Enquiries</title>
+
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+    <style>
+        .hero-header {
+            background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('{% static "Assets/img/enquiry-bg.jpg" %}');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'provider_header.html' %}
+
+<div class="container-fluid bg-primary py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Customer Enquiries</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    Review and reply to messages from your customers.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container my-5">
+    <h2 class="mb-4 text-primary">View Enquiries</h2>
+
+    {% if reply %}
+        <div class="alert alert-info">
+            You are replying to an enquiry. Enter your message below.
+        </div>
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Enquiry</th>
+                    <th>Date & Time</th>
+                    <th>Reply</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in enquiries %}
+                <tr>
+                    <td>{{ i.customer.first_name }}</td>
+                    <td>{{ i.enquiry_details }}</td>
+                    <td>{{ i.Datetime }}</td>
+                    <td>
+                        {% if i.reply_details %}
+                            {{ i.reply_details }}
+                        {% else %}
+                            <span class="text-muted">No reply yet</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not reply %}
+                            <a href="/myapp/enquiries_reply/{{ i.id }}" class="btn btn-primary btn-sm">Reply</a>
+                        {% else %}
+                            <a href="#" class="btn btn-primary btn-sm disabled">Reply</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">No enquiries found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if reply %}
+    <div class="card shadow-sm mt-5">
+        <div class="card-body">
+            <form action="" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="reply_text" class="form-label">Your Reply</label>
+                    <textarea name="reply" id="reply_text" class="form-control" rows="5" placeholder="Enter your reply here..." required></textarea>
+                </div>
+                <button type="submit" name="submit" class="btn btn-primary">Send Reply</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="container text-center my-5">
+    <a href="/myapp/home/login/myapp/provider_page" class="btn btn-outline-secondary">Provider Home</a>
+</div>
+
+{% include 'footer.html' %}
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+</body>
+</html>

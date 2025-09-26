@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Favorites</title>
+
+    <!-- Bootstrap & CSS -->
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+<!-- Include User Navbar -->
+{% include 'user_header.html' %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-primary py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 text-center">
+                <h1 class="display-3 text-white mb-3">Your Favorite Packages</h1>
+                <p class="fs-4 text-white mb-4">Here are the packages you've added to favorites.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Favorites Section -->
+<div class="container my-5">
+    <div class="row g-4">
+        {% for i in fav_pack %}
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <!-- If you have package images, you can add them here -->
+                <!-- <img src="{{ i.package.image.url }}" class="card-img-top" alt="{{ i.package.package_name }}"> -->
+
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{{ i.package.package_name }}</h5>
+                    <p class="card-text"><strong>Place:</strong> {{ i.package.Places }}</p>
+                </div>
+
+                <div class="card-footer bg-white border-0 text-end">
+                    <a href="/myapp/delete_fav/{{ i.id }}" class="btn btn-danger btn-sm">
+                        Remove
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p class="text-muted">You have no favorite packages yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Footer -->
+{% include 'footer.html' %}
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+</body>
+</html>

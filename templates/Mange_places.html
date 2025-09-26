@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Places</title>
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+{% include 'provider_header.html' %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-success py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Manage Tourist Places</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    Add, edit, and organize your tourist destinations
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container my-5">
+    <!-- Form Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-success mb-4">
+                        {% if oneplace %}Update Place{% else %}Add New Place{% endif %}
+                    </h3>
+
+                    <form id="placeForm" method="post" enctype="multipart/form-data" onsubmit="return validatePlaceForm()">
+
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Place Name</label>
+                            <input type="text" required class="form-control" name="place_name"
+                                   value="{% if oneplace %}{{ oneplace.place_name }}{% endif %}"
+                                   placeholder="Enter place name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" name="category" required>
+                                {% for i in cat %}
+                                <option value="{{i.id}}" {% if oneplace and i.id == oneplace.category.id %}selected{% endif %}>
+                                    {{ i.category_name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="Description" rows="3" required>{% if oneplace %}{{ oneplace.Description }}{% endif %}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Upload Image</label>
+
+                            {% if oneplace %}
+                                <input type="file" class="form-control" name="image" value="oneplace.Image"  >
+                                <img src="/static/media/{{ oneplace.Image }}" alt="" width="100">
+
+                            <small class="text-muted">Current: {{ oneplace.Image }}</small>
+                                {% else %}
+                                <input type="file" class="form-control" name="image" required  >
+                            {% endif %}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Latitude</label>
+                                <input type="text" required class="form-control" name="lat"
+                                       value="{% if oneplace %}{{ oneplace.Latitude }}{% endif %}"
+                                       placeholder="Enter latitude">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Longitude</label>
+                                <input type="text" required class="form-control" name="lon"
+                                       value="{% if oneplace %}{{ oneplace.Longitude }}{% endif %}"
+                                       placeholder="Enter longitude">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                            <button type="submit" name="{% if oneplace %}submit{% else %}add{% endif %}"
+                                    class="btn btn-success">
+                                {% if oneplace %}Update{% else %}Add{% endif %} Place
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Places Cards Section -->
+    <h2 class="mb-4 text-center text-success">All Places</h2>
+
+    {% if places %}
+    <div class="d-flex flex-wrap justify-content-center" style="gap: 20px;">
+        {% for i in places %}
+        <div class="place-item" style="min-width: 350px; max-width: 350px; flex: 0 0 auto; font-size: 1rem;">
+            <div class="overflow-hidden" style="height: 240px;">
+                <img class="img-fluid w-100 h-100" style="object-fit: cover;"
+                     src="/static/media/{{ i.Image }}" alt="{{ i.place_name }}">
+            </div>
+            <div class="d-flex border-bottom" style="font-size: 0.9rem;">
+                <small class="flex-fill text-center border-end py-2">
+                    <i class="fa fa-map-marker-alt text-success me-2"></i>{{ i.place_name }}
+                </small>
+                <small class="flex-fill text-center py-2">
+                    <i class="fa fa-tag text-success me-2"></i>{{ i.category.category_name }}
+                </small>
+            </div>
+            <div class="text-center p-4">
+                <p class="mb-2">{{ i.Description|truncatechars:100 }}</p>
+                <small class="text-muted d-block mb-2">
+                    <i class="fa fa-map-pin text-success me-2"></i>
+                    {{ i.Latitude|truncatechars:8 }}, {{ i.Longitude|truncatechars:8 }}
+                </small>
+                <div class="d-flex justify-content-center">
+                    <a href="/myapp/home/login/myapp/add_places/update_places/{{ i.id }}"
+                       class="btn btn-sm btn-outline-success px-3 border-end"
+                       style="border-radius: 30px 0 0 30px;">
+                        Edit
+                    </a>
+                    <a href="/myapp/home/login/myapp/add_places/delete_places/{{ i.id }}"
+                       class="btn btn-sm btn-danger px-3"
+                       style="border-radius: 0 30px 30px 0;">
+                        Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-4">
+        <p class="text-muted">No places added yet.</p>
+    </div>
+    {% endif %}
+
+    <!-- Back Button -->
+    <div class="text-center mt-4">
+        <a href="/myapp/home/login/myapp/provider_page" class="btn btn-outline-success">
+            <i class="fa fa-arrow-left me-2"></i> Back to Provider Dashboard
+        </a>
+    </div>
+</div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <script>
+function validatePlaceForm() {
+    let isValid = true;
+
+    // Remove any previous error messages
+    document.querySelectorAll(".error-text").forEach(el => el.remove());
+
+    // Helper to show errors
+    function showError(inputElement, message) {
+        let error = document.createElement("small");
+        error.classList.add("error-text", "text-danger");
+        error.innerText = message;
+        inputElement.parentElement.appendChild(error);
+        isValid = false;
+    }
+
+    // Get form values
+    let placeName = document.querySelector("[name='place_name']").value.trim();
+    let category = document.querySelector("[name='category']").value.trim();
+    let description = document.querySelector("[name='Description']").value.trim();
+    let lat = document.querySelector("[name='lat']").value.trim();
+    let lon = document.querySelector("[name='lon']").value.trim();
+
+    // Validation checks
+    if (placeName === "") {
+        showError(document.querySelector("[name='place_name']"), "Place name is required.");
+    }
+
+    if (category === "") {
+        showError(document.querySelector("[name='category']"), "Please select a category.");
+    }
+
+    if (description.length < 10) {
+        showError(document.querySelector("[name='Description']"), "Description must be at least 10 characters.");
+    }
+
+    if (lat === "" || isNaN(lat) || lat < -90 || lat > 90) {
+        showError(document.querySelector("[name='lat']"), "Enter a valid latitude (-90 to 90).");
+    }
+
+    if (lon === "" || isNaN(lon) || lon < -180 || lon > 180) {
+        showError(document.querySelector("[name='lon']"), "Enter a valid longitude (-180 to 180).");
+    }
+
+    return isValid;
+}
+</script>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

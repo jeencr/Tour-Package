@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View recommendation</title>
+</head>
+<body>
+<h2>Your recommendations are</h2>
+<table>
+    <tr>
+        <th>package_name</th>
+        <th>Places</th>
+        <th>provider</th>
+        <th>amount</th>
+        <th>no_of_days</th>
+        <th>no_of_nights</th>
+        <th>no_of_adults</th>
+        <th>no_of_children</th>
+    </tr>
+    {% for i in packs %}
+        <tr>
+            <td>{{ i.package_name }}</td>
+            <td>{{ i.Places.place_name }}</td>
+            <td>{{ i.provider.provider_name }}</td>
+            <td>{{ i.amount }}</td>
+            <td>{{ i.no_of_days }}</td>
+            <td>{{ i.no_of_nights }}</td>
+            <td>{{ i.no_of_adults }}</td>
+            <td>{{ i.no_of_children }}</td>
+            <td><a href="/myapp/make_favorite/{{ i.id }}">Make favorite</a></td>
+        </tr>
+
+    {% endfor %}
+
+</table><br><a href="/myapp/home/login/myapp/user_page">Home</a>
+
+
+</body>
+</html>

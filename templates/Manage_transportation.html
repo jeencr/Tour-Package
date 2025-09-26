@@ -1,0 +1,215 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Transportation</title>
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+{% include 'provider_header.html' %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-success py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Manage Transportation</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    Organize your transportation options for tours
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container my-5">
+    <!-- Form Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-success mb-4">
+                        {% if onetransport %}Update Transportation{% else %}Add Transportation{% endif %}
+                    </h3>
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" required class="form-control" name="name"
+                                   value="{% if onetransport %}{{ onetransport.Name }}{% endif %}"
+                                   placeholder="Enter transportation name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Transportation Type</label>
+                            <input type="text" required class="form-control" name="type"
+                                   value="{% if onetransport %}{{ onetransport.Transportation_type }}{% endif %}"
+                                   placeholder="Enter type (e.g., Bus, Car, Boat)">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Number of Passengers</label>
+                                <input type="text" required class="form-control" name="no_of_passengers"
+                                       value="{% if onetransport %}{{ onetransport.No_passengers }}{% endif %}"
+                                       placeholder="Enter capacity">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Rate (₹)</label>
+                                <input type="text" required class="form-control" name="rate"
+                                       value="{% if onetransport %}{{ onetransport.Rate }}{% endif %}"
+                                       placeholder="Enter rate per day">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Image</label>
+
+                            {% if onetransport %}
+                                <input type="file" class="form-control" name="image" value="{{ onetransport.Image }}">
+                            <small class="text-muted">Current: {{ onetransport.Image }}</small>
+                                {% else %}
+                                <input type="file" class="form-control" name="image" required>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                            <button type="submit" name="{% if onetransport %}update{% else %}add{% endif %}"
+                                    class="btn btn-success">
+                                {% if onetransport %}Update{% else %}Add{% endif %} Transportation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transportation Cards Section -->
+    <h2 class="mb-4 text-center text-success">All Transportation Options</h2>
+
+    {% if transportation %}
+    <div class="d-flex flex-wrap justify-content-center" style="gap: 20px;">
+        {% for i in transportation %}
+        <div class="transport-item" style="min-width: 350px; max-width: 350px; flex: 0 0 auto; font-size: 1rem;">
+            <div class="overflow-hidden" style="height: 200px;">
+                <img class="img-fluid w-100 h-100" style="object-fit: cover;"
+                     src="/static/media/{{ i.Image }}" alt="{{ i.Name }}">
+            </div>
+            <div class="d-flex border-bottom" style="font-size: 0.9rem;">
+                <small class="flex-fill text-center border-end py-2">
+                    <i class="fa fa-car text-success me-2"></i>{{ i.Transportation_type }}
+                </small>
+                <small class="flex-fill text-center py-2">
+                    <i class="fa fa-users text-success me-2"></i>{{ i.No_passengers }} seats
+                </small>
+            </div>
+            <div class="text-center p-4">
+                <h4 class="mb-2">{{ i.Name }}</h4>
+                <h5 class="text-success mb-3">₹{{ i.Rate }}/day</h5>
+                <p class="small text-muted mb-3">Provider: {{ i.Tour_provider.provider_name }}</p>
+                <div class="d-flex justify-content-center">
+                    <a href="/myapp/edit_transportation/{{ i.id }}"
+                       class="btn btn-sm btn-outline-success px-3 border-end"
+                       style="border-radius: 30px 0 0 30px;">
+                        Edit
+                    </a>
+                    <a href="/myapp/delete_transportation/{{ i.id }}"
+                       class="btn btn-sm btn-danger px-3"
+                       style="border-radius: 0 30px 30px 0;">
+                        Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-4">
+        <p class="text-muted">No transportation options added yet.</p>
+    </div>
+    {% endif %}
+
+    <!-- Back Button -->
+    <div class="text-center mt-4">
+        <a href="/myapp/home/login/myapp/provider_page" class="btn btn-outline-success">
+            <i class="fa fa-arrow-left me-2"></i> Back to Provider Dashboard
+        </a>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+<script>
+document.getElementById("transportForm").addEventListener("submit", function (e) {
+    let isValid = true;
+
+    function showError(input, message) {
+        const errorEl = input.parentElement.querySelector(".error");
+        errorEl.textContent = message;
+    }
+
+    function clearError(input) {
+        const errorEl = input.parentElement.querySelector(".error");
+        errorEl.textContent = "";
+    }
+
+    // Name - min 3 chars, first letter capital
+    let name = document.querySelector("[name='name']");
+    if (name.value.trim().length < 3 || !/^[A-Z]/.test(name.value.trim())) {
+        showError(name, "Name must start with a capital letter and be at least 3 characters.");
+        isValid = false;
+    } else {
+        clearError(name);
+    }
+
+    // Type - min 3 chars, first letter capital
+    let type = document.querySelector("[name='type']");
+    if (type.value.trim().length < 3 || !/^[A-Z]/.test(type.value.trim())) {
+        showError(type, "Type must start with a capital letter and be at least 3 characters.");
+        isValid = false;
+    } else {
+        clearError(type);
+    }
+
+    // No. of Passengers - must be positive integer
+    let passengers = document.querySelector("[name='no_of_passengers']");
+    if (!/^[1-9]\d*$/.test(passengers.value.trim())) {
+        showError(passengers, "Enter a valid number greater than 0.");
+        isValid = false;
+    } else {
+        clearError(passengers);
+    }
+
+    // Rate - must be positive number
+    let rate = document.querySelector("[name='rate']");
+    if (!/^[1-9]\d*(\.\d+)?$/.test(rate.value.trim())) {
+        showError(rate, "Enter a valid positive rate.");
+        isValid = false;
+    } else {
+        clearError(rate);
+    }
+
+    if (!isValid) {
+        e.preventDefault();
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Provider Registration</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'Assets/img/favicon.ico' %}" rel="icon">
+
+    <!-- Bootstrap & Theme CSS -->
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+    {% include 'public_header.html' %}
+    <div class="container-fluid bg-primary py-5 hero-header mb-5">
+    <div class="container py-5">
+        <h1 class="display-4 text-white animated slideInDown">Provider Registration</h1>
+    </div>
+</div>
+
+    <!-- Registration Form Start -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card shadow border-0">
+                    <div class="card-body p-4">
+                        <h3 class="text-center text-primary mb-4">Register as Provider</h3>
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Provider Name</label>
+                                <input type="text" required class="form-control" name="provider_name" placeholder="Enter provider name">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text" required class="form-control" name="username" placeholder="Enter username">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" name="pass" placeholder="Enter password">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Place</label>
+                                <input type="text" required class="form-control" name="place" placeholder="Enter place">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">District</label>
+                                <input type="text" required class="form-control" name="district" placeholder="Enter district">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Pincode</label>
+                                <input type="text" required class="form-control" name="pincode" placeholder="Enter pincode">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text" required class="form-control" name="phone" placeholder="Enter phone number">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" name="email" placeholder="Enter email">
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <button type="reset" class="btn btn-secondary">Clear</button>
+                                <button type="submit" name="sub" class="btn btn-primary">Submit</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Registration Form End -->
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+<script>
+function showError(input, message) {
+    let error = input.parentElement.querySelector(".error-message");
+    if (!error) {
+        error = document.createElement("div");
+        error.className = "error-message text-danger small mt-1";
+        input.parentElement.appendChild(error);
+    }
+    error.textContent = message;
+}
+
+function clearError(input) {
+    let error = input.parentElement.querySelector(".error-message");
+    if (error) {
+        error.textContent = "";
+    }
+}
+
+document.querySelector("form").addEventListener("submit", function (e) {
+    let isValid = true;
+
+    // Provider Name
+    let providerName = document.querySelector("[name='provider_name']");
+    let providerValue = providerName.value.trim();
+    let providerRegex = /^[A-Z][a-zA-Z\s]*$/;
+
+    if (providerValue.length < 3) {
+        showError(providerName, "Provider name must be at least 3 characters.");
+        isValid = false;
+    } else if (!providerRegex.test(providerValue)) {
+        showError(providerName, "Provider name must start with a capital letter and contain only letters/spaces.");
+        isValid = false;
+    } else {
+        clearError(providerName);
+    }
+
+
+    // Username
+    let username = document.querySelector("[name='username']");
+    if (username.value.trim().length < 3) {
+        showError(username, "Username must be at least 3 characters.");
+        isValid = false;
+    } else {
+        clearError(username);
+    }
+
+// Password
+let password = document.querySelector("[name='pass']");
+let passwordValue = password.value.trim();
+let passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>]).{7,}$/;
+
+if (!passwordRegex.test(passwordValue)) {
+    showError(password, "Password must be at least 7 characters, include one uppercase letter and one special character.");
+    isValid = false;
+} else {
+    clearError(password);
+}
+
+
+    // Place
+    let place = document.querySelector("[name='place']");
+    if (place.value.trim().length < 2) {
+        showError(place, "Place must be at least 2 characters.");
+        isValid = false;
+    } else {
+        clearError(place);
+    }
+
+    // District
+    let district = document.querySelector("[name='district']");
+    if (district.value.trim().length < 2) {
+        showError(district, "District must be at least 2 characters.");
+        isValid = false;
+    } else {
+        clearError(district);
+    }
+
+    // Pincode
+    let pincode = document.querySelector("[name='pincode']");
+    if (!/^\d{6}$/.test(pincode.value.trim())) {
+        showError(pincode, "Pincode must be exactly 6 digits.");
+        isValid = false;
+    } else {
+        clearError(pincode);
+    }
+
+    // Phone
+    let phone = document.querySelector("[name='phone']");
+    if (!/^\d{10}$/.test(phone.value.trim())) {
+        showError(phone, "Phone number must be exactly 10 digits.");
+        isValid = false;
+    } else {
+        clearError(phone);
+    }
+
+    // Email
+    let email = document.querySelector("[name='email']");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        showError(email, "Enter a valid email address.");
+        isValid = false;
+    } else {
+        clearError(email);
+    }
+
+    if (!isValid) {
+        e.preventDefault();
+    }
+});
+</script>
+
+
+</body>
+</html>

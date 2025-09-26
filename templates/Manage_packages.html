@@ -1,0 +1,280 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Packages</title>
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+{% include 'provider_header.html' %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-success py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Manage Tour Packages</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    Create and organize your tour packages
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container my-5">
+    <!-- Form Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-success mb-4">
+                        {% if onepackage %}Update Package{% else %}Create New Package{% endif %}
+                    </h3>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Package Name</label>
+                            <input type="text" required class="form-control" name="package_name"
+                                   value="{% if onepackage %}{{ onepackage.package_name }}{% endif %}"
+                                   placeholder="Enter package name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Places</label>
+                            <div class="row">
+                                {% for i in place %}
+                                <div class="col-md-4 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox"
+                                               name="places" value="{{i.id}}"
+                                               id="place{{i.id}}"
+                                               {% if onepackage and i in onepackage.places.all %}checked{% endif %}>
+                                        <label class="form-check-label" for="place{{i.id}}">
+                                            {{ i.place_name }}
+                                        </label>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Amount (₹)</label>
+                                <input type="text" required class="form-control" name="amount"
+                                       value="{% if onepackage %}{{ onepackage.amount }}{% endif %}"
+                                       placeholder="Enter amount">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Number of Days</label>
+                                <input type="text" required class="form-control" name="no_of_days"
+                                       value="{% if onepackage %}{{ onepackage.no_of_days }}{% endif %}"
+                                       placeholder="Enter days">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Number of Nights</label>
+                                <input type="text" required class="form-control" name="no_of_nights"
+                                       value="{% if onepackage %}{{ onepackage.no_of_nights }}{% endif %}"
+                                       placeholder="Enter nights">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Number of Adults</label>
+                                <input type="text" required class="form-control" name="no_of_adults"
+                                       value="{% if onepackage %}{{ onepackage.no_of_adults }}{% endif %}"
+                                       placeholder="Enter adults">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Number of Children</label>
+                            <input type="text" required class="form-control" name="no_of_children"
+                                   value="{% if onepackage %}{{ onepackage.no_of_children }}{% endif %}"
+                                   placeholder="Enter children">
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                            <button type="submit" name="{% if onepackage %}update{% else %}add{% endif %}"
+                                    class="btn btn-success">
+                                {% if onepackage %}Update{% else %}Create{% endif %} Package
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Packages Cards Section -->
+    <h2 class="mb-4 text-center text-success">All Packages</h2>
+
+    {% if packages %}
+    <div class="d-flex flex-wrap justify-content-center" style="gap: 20px;">
+        {% for i in packages %}
+        <div class="package-item" style="min-width: 350px; max-width: 350px; flex: 0 0 auto; font-size: 1rem;">
+            <div class="text-center p-4 bg-light" style="border-radius: 5px 5px 0 0;">
+                <h4 class="text-success">{{ i.package_name }}</h4>
+                <h5 class="mb-2">₹{{ i.amount }}</h5>
+            </div>
+            <div class="d-flex border-bottom" style="font-size: 0.9rem;">
+                <small class="flex-fill text-center border-end py-2">
+                    <i class="fa fa-calendar-alt text-success me-2"></i>{{ i.no_of_days }} days
+                </small>
+                <small class="flex-fill text-center py-2">
+                    <i class="fa fa-moon text-success me-2"></i>{{ i.no_of_nights }} nights
+                </small>
+            </div>
+            <div class="p-4">
+                <p class="mb-2"><strong>Places:</strong>
+                    {% for place in i.places.all %}
+                    {{ place.place_name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <p class="mb-2"><strong>Capacity:</strong>
+                    {{ i.no_of_adults }} adults, {{ i.no_of_children }} children
+                </p>
+                <p class="mb-3"><strong>Provider:</strong> {{ i.provider.provider_name }}</p>
+                <div class="d-flex justify-content-center">
+                    <a href="/myapp/edit_package/{{ i.id }}"
+                       class="btn btn-sm btn-outline-success px-3 border-end"
+                       style="border-radius: 30px 0 0 30px;">
+                        Edit
+                    </a>
+                    <a href="/myapp/delete_package/{{ i.id }}"
+                       class="btn btn-sm btn-danger px-3"
+                       style="border-radius: 0 30px 30px 0;">
+                        Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-4">
+        <p class="text-muted">No packages created yet.</p>
+    </div>
+    {% endif %}
+
+    <!-- Back Button -->
+    <div class="text-center mt-4">
+        <a href="/myapp/home/login/myapp/provider_page" class="btn btn-outline-success">
+            <i class="fa fa-arrow-left me-2"></i> Back to Provider Dashboard
+        </a>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+<script>
+document.querySelector("form").addEventListener("submit", function(event) {
+    let isValid = true;
+
+    function showError(input, message) {
+        let error = input.parentElement.querySelector(".error-msg");
+        if (!error) {
+            error = document.createElement("div");
+            error.classList.add("error-msg");
+            error.style.color = "red";
+            error.style.fontSize = "0.9em";
+            input.parentElement.appendChild(error);
+        }
+        error.textContent = message;
+    }
+
+    function clearError(input) {
+        let error = input.parentElement.querySelector(".error-msg");
+        if (error) {
+            error.textContent = "";
+        }
+    }
+
+    // Package Name
+    let packageName = document.querySelector("[name='package_name']");
+    let packageRegex = /^[A-Z][a-zA-Z\s]{2,}$/;
+    if (!packageRegex.test(packageName.value.trim())) {
+        showError(packageName, "Start with capital letter & min 3 letters.");
+        isValid = false;
+    } else {
+        clearError(packageName);
+    }
+
+    // Places checkboxes
+    let places = document.querySelectorAll("[name='places']:checked");
+    if (places.length === 0) {
+        alert("Please select at least one place.");
+        isValid = false;
+    }
+
+    // Amount
+    let amount = document.querySelector("[name='amount']");
+    if (isNaN(amount.value) || Number(amount.value) <= 0) {
+        showError(amount, "Enter a valid amount.");
+        isValid = false;
+    } else {
+        clearError(amount);
+    }
+
+    // Number fields
+    let days = document.querySelector("[name='no_of_days']");
+    let nights = document.querySelector("[name='no_of_nights']");
+    let adults = document.querySelector("[name='no_of_adults']");
+    let children = document.querySelector("[name='no_of_children']");
+
+    if (isNaN(days.value) || Number(days.value) < 1) {
+        showError(days, "Enter valid days (min 1).");
+        isValid = false;
+    } else {
+        clearError(days);
+    }
+
+    if (isNaN(nights.value) || Number(nights.value) < 0) {
+        showError(nights, "Enter valid nights.");
+        isValid = false;
+    } else {
+        clearError(nights);
+    }
+
+    if (isNaN(adults.value) || Number(adults.value) < 1) {
+        showError(adults, "At least 1 adult required.");
+        isValid = false;
+    } else {
+        clearError(adults);
+    }
+
+    if (isNaN(children.value) || Number(children.value) < 0) {
+        showError(children, "Enter valid children count.");
+        isValid = false;
+    } else {
+        clearError(children);
+    }
+
+    // Prevent submit if invalid
+    if (!isValid) {
+        event.preventDefault();
+    }
+});
+</script>
+
+
+</body>
+</html>

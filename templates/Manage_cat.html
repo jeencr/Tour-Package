@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Place and Category</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'Assets/img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'Assets/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template CSS -->
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+
+    <style>
+        .hero-header {
+            background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('{% static "Assets/img/manage-bg.jpg" %}');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'admin_header.html' %}
+
+<!-- Hero Section Start -->
+<div class="container-fluid bg-primary py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Manage Categories</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    Add, edit, and delete travel categories.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Section End -->
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <h2 class="mb-4 text-center text-primary">
+                {% if cat_man %}
+                    Update Category
+                {% else %}
+                    Add New Category
+                {% endif %}
+            </h2>
+            <div class="card p-4 shadow-sm mb-5">
+                <form action="" method="post" id="categoryForm" onsubmit="return validateCategoryForm()">
+
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="category_name" class="form-label">Category Name</label>
+                        <input type="text" required id="category_name" name="catbox" class="form-control" placeholder="Enter category name" value="{{ cat_man.category_name|default:'' }}" required>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <button type="reset" class="btn btn-outline-secondary">Clear</button>
+                        <button type="submit" name="submit" class="btn btn-primary">
+                            {% if cat_man %}
+                                Update
+                            {% else %}
+                                Add Category
+                            {% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mb-4 text-center text-primary">Existing Categories</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>S No.</th>
+                    <th>Category</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in dinfo %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.category_name }}</td>
+                    <td>
+                        <a href="manage_cat_update/{{ i.id }}" class="btn btn-warning btn-sm me-2">Update</a>
+                        <a href="manage_cat_delete/{{ i.id }}" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">No categories found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="container text-center my-5">
+    <a href="/myapp/home/login/myapp/admin_page" class="btn btn-outline-secondary btn-lg">Admin Home</a>
+</div>
+
+{% include 'footer.html' %}
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+<script>
+function validateCategoryForm() {
+    let isValid = true;
+
+    // Remove old errors
+    document.querySelectorAll(".error-text").forEach(el => el.remove());
+
+    // Helper to show error
+    function showError(input, message) {
+        let error = document.createElement("small");
+        error.classList.add("error-text", "text-danger");
+        error.innerText = message;
+        input.parentElement.appendChild(error);
+        isValid = false;
+    }
+
+    // Get field value
+    let categoryName = document.querySelector("[name='catbox']").value.trim();
+
+    // Validation rules
+    if (categoryName.length < 3) {
+        showError(document.querySelector("[name='catbox']"), "Category name must be at least 3 characters.");
+    }
+    else if (!/^[A-Za-z\s]+$/.test(categoryName)) {
+        showError(document.querySelector("[name='catbox']"), "Category name can only contain letters and spaces.");
+    }
+
+    return isValid;
+}
+</script>
+
+</body>
+</html>

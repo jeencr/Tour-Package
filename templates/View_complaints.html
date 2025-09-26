@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Complaints</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'Assets/img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'Assets/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template CSS -->
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+
+    <style>
+        .hero-header {
+            background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('{% static "Assets/img/complaint-bg.jpg" %}');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'admin_header.html' %}
+
+<!-- Hero Section Start -->
+<div class="container-fluid bg-primary py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Customer Complaints</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    Review and reply to customer concerns.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Section End -->
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">View and Reply to Complaints</h2>
+
+    <!-- Reply Form (Conditionally Displayed) -->
+    {% if reply %}
+    <div class="card shadow-sm mt-5 mb-5">
+        <div class="card-body">
+            <h5 class="card-title">Reply to Complaint</h5>
+            <form action="" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="reply_text" class="form-label">Your Reply</label>
+                    <textarea name="reply" id="reply_text" class="form-control" rows="5" placeholder="Enter your reply here..."></textarea>
+                </div>
+                <button type="submit" name="submit" class="btn btn-primary">Send Reply</button>
+            </form>
+        </div>
+    </div>
+
+    {% endif %}
+
+    <!-- Complaints Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Complaint</th>
+                    <th>Date & Time</th>
+                    <th>Reply</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in complaint %}
+                <tr>
+                    <td>{{ i.customer_id.first_name }}</td>
+                    <td>{{ i.Complaint }}</td>
+                    <td>{{ i.Datetime }}</td>
+                    <td>{{ i.Reply|default:"No reply yet" }}</td>
+                    <td>
+                        <a href="complaint_reply/{{ i.id }}" class="btn btn-primary btn-sm">Reply</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">No complaints found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="container text-center my-5">
+    <a href="/myapp/home/login/myapp/admin_page" class="btn btn-outline-secondary btn-lg">Admin Home</a>
+</div>
+
+{% include 'footer.html' %}
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+</body>
+</html>

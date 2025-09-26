@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Places</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'Assets/img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'Assets/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template CSS -->
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+
+    <style>
+        .hero-header {
+            background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('{% static "Assets/img/places-bg.jpg" %}');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'admin_header.html' %}
+
+<!-- Hero Section Start -->
+<div class="container-fluid bg-primary py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Manage Places</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    View all the available tourist destinations.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Section End -->
+
+<div class="container my-5">
+    <h2 class="mb-4 text-center text-primary">The Places List</h2>
+    <div class="row g-4">
+        {% for i in places %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <img src="/static/media/{{ i.Image }}" class="card-img-top" alt="{{ i.place_name }}">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{{ i.place_name }}</h5>
+                    <p class="card-text text-muted small mb-1"><strong>Category:</strong> {{ i.category.category_name }}</p>
+                    <p class="card-text">{{ i.Description }}</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex flex-column">
+                    <small class="text-muted"><i class="fas fa-map-marker-alt me-2"></i>Lat: {{ i.Latitude }}, Long: {{ i.Longitude }}</small>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted">
+            <div class="alert alert-info" role="alert">
+                <h4 class="alert-heading">No Places Found!</h4>
+                <p>There are no places to display at this time.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="container text-center my-5">
+    <a href="/myapp/home/login/myapp/admin_page" class="btn btn-outline-secondary btn-lg">Admin Home</a>
+</div>
+
+{% include 'footer.html' %}
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'Assets/js/main.js' %}"></script>
+<script src="{% static 'Assets/lib/wow/wow.min.js' %}"></script>
+<script src="{% static 'Assets/lib/easing/easing.min.js' %}"></script>
+<script src="{% static 'Assets/lib/waypoints/waypoints.min.js' %}"></script>
+<script src="{% static 'Assets/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+<script src="{% static 'Assets/lib/tempusdominus/js/moment.min.js' %}"></script>
+<script src="{% static 'Assets/lib/tempusdominus/js/moment-timezone.min.js' %}"></script>
+<script src="{% static 'Assets/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js' %}"></script>
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+
+</body>
+</html>

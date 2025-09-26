@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Make Payment</title>
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+{% include 'user_header.html' %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-success py-5 mb-5 hero-header">
+    <div class="container py-5 text-center">
+        <h1 class="display-4 text-white">Make Payment</h1>
+        <p class="fs-5 text-white">Complete your payment to confirm your booking</p>
+    </div>
+</div>
+
+<!-- Payment Section -->
+<div class="container my-5">
+    <div class="card shadow-sm p-4 mx-auto" style="max-width: 500px;">
+        <h4 class="text-success text-center mb-3">Your Total Amount</h4>
+        <h2 class="text-center text-dark mb-4">₹{{ pay_book.total_amount }}</h2>
+
+        <form action="" method="post" class="mt-3">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label fw-bold">Select Payment Mode</label>
+                <select name="pay_mode" class="form-select" required>
+                    <option value="online">Online</option>
+                    <option value="offline">Offline</option>
+                </select>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" name="pay" class="btn btn-success btn-lg">Pay Now</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+</body>
+</html>

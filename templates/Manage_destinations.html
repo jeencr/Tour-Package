@@ -1,0 +1,231 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Destinations</title>
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+{% include 'provider_header.html' %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-success py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Manage Destinations</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    Create and organize your tour destinations
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container my-5">
+    <!-- Form Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-success mb-4">
+                        {% if dest %}Update Destination{% else %}Add New Destination{% endif %}
+                    </h3>
+
+                    <form method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Destination Name</label>
+                            <input type="text" required class="form-control" name="destination_name"
+                                   value="{% if dest %}{{ dest.destination }}{% endif %}"
+                                   placeholder="Enter destination name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Destination Description</label>
+                            <textarea class="form-control" required name="place_description" rows="3">{% if dest %}{{ dest.Place_description }}{% endif %}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Activities</label>
+                            <textarea class="form-control" required name="Activities" rows="2">{% if dest %}{{ dest.Activities }}{% endif %}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Activities Description</label>
+                            <textarea class="form-control" required name="Activities_description" rows="3">{% if dest %}{{ dest.Activities_description }}{% endif %}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Activities Rate</label>
+                            <textarea class="form-control" required name="Activities_rate" rows="2">{% if dest %}{{ dest.Activities_rate }}{% endif %}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Image</label>
+
+                            {% if dest %}
+                                <input type="file" class="form-control" value="{{ dest.Image }}" name="image">
+                                <small class="text-muted">Current: {{ dest.Image }}</small>
+                            {% else %}
+                                <input type="file" class="form-control" required name="image">
+                            {% endif %}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Latitude</label>
+                                <input type="text" required class="form-control" name="lat"
+                                       value="{% if dest %}{{ dest.Latitude }}{% endif %}"
+                                       placeholder="Enter latitude">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Longitude</label>
+                                <input type="text" required class="form-control" name="lon"
+                                       value="{% if dest %}{{ dest.Longitude }}{% endif %}"
+                                       placeholder="Enter longitude">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" name="Categories">
+                                {% for i in cat %}
+                                <option value="{{i.id}}" {% if dest and i.id == dest.Category.id %}selected{% endif %}>
+                                    {{ i.category_name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                            <button type="submit" name="{% if dest %}update{% else %}add{% endif %}"
+                                    class="btn btn-success">
+                                {% if dest %}Update{% else %}Add{% endif %} Destination
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Destinations Cards Section -->
+    <h2 class="mb-4 text-center text-success">All Destinations</h2>
+
+    {% if destinations %}
+    <div class="d-flex flex-wrap justify-content-center" style="gap: 20px;">
+        {% for i in destinations %}
+        <div class="destination-item" style="min-width: 350px; max-width: 350px; flex: 0 0 auto; font-size: 1rem;">
+            <div class="overflow-hidden" style="height: 240px;">
+                <img class="img-fluid w-100 h-100" style="object-fit: cover;"
+                     src="/static/media/{{ i.Image }}" alt="{{ i.destination }}">
+            </div>
+            <div class="d-flex border-bottom" style="font-size: 0.9rem;">
+                <small class="flex-fill text-center border-end py-2">
+                    <i class="fa fa-map-marker-alt text-success me-2"></i>{{ i.destination }}
+                </small>
+                <small class="flex-fill text-center py-2">
+                    <i class="fa fa-tag text-success me-2"></i>{{ i.Category.category_name }}
+                </small>
+            </div>
+            <div class="text-center p-4">
+                <h5 class="mb-2">{{ i.Activities|truncatechars:30 }}</h5>
+                <p class="mb-2 small">{{ i.Place_description|truncatechars:100 }}</p>
+                <small class="text-muted d-block mb-2">
+                    <i class="fa fa-star text-warning me-2"></i>
+                    {{ i.Activities_rate }}
+                </small>
+                <div class="d-flex justify-content-center">
+                    <a href="/myapp/edit_destination{{ i.id }}"
+                       class="btn btn-sm btn-outline-success px-3 border-end"
+                       style="border-radius: 30px 0 0 30px;">
+                        Edit
+                    </a>
+                    <a href="/myapp/delete_destination{{ i.id }}"
+                       class="btn btn-sm btn-danger px-3 border-end mx-1">
+                        Delete
+                    </a>
+                    <a href="/myapp/manage_stay/{{ i.id }}/"
+                       class="btn btn-sm btn-primary px-3"
+                       style="border-radius: 0 30px 30px 0;">
+                        Stays
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-4">
+        <p class="text-muted">No destinations added yet.</p>
+    </div>
+    {% endif %}
+
+    <!-- Back Button -->
+    <div class="text-center mt-4">
+        <a href="/myapp/home/login/myapp/provider_page" class="btn btn-outline-success">
+            <i class="fa fa-arrow-left me-2"></i> Back to Provider Dashboard
+        </a>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+<form method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+    {% csrf_token %}
+
+    <!-- Your form fields here -->
+
+</form>
+
+<script>
+function validateForm() {
+    // Get form values
+    let destinationName = document.getElementsByName("destination_name")[0].value.trim();
+    let placeDescription = document.getElementsByName("place_description")[0].value.trim();
+    let activities = document.getElementsByName("Activities")[0].value.trim();
+    let activitiesDesc = document.getElementsByName("Activities_description")[0].value.trim();
+    let activitiesRate = document.getElementsByName("Activities_rate")[0].value.trim();
+    let lat = document.getElementsByName("lat")[0].value.trim();
+    let lon = document.getElementsByName("lon")[0].value.trim();
+
+    // Validation for empty fields
+    if (destinationName === "" || placeDescription === "" || activities === "" ||
+        activitiesDesc === "" || activitiesRate === "" || lat === "" || lon === "") {
+        alert("Please fill in all required fields.");
+        return false;
+    }
+
+    // Latitude & Longitude validation (numbers only, optional: range check)
+    if (isNaN(lat) || isNaN(lon)) {
+        alert("Latitude and Longitude must be numbers.");
+        return false;
+    }
+
+    // Optional: Activities Rate should be numeric
+    if (isNaN(activitiesRate)) {
+        alert("Activities Rate must be a number.");
+        return false;
+    }
+
+    return true; // Allow form submission
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Send Complaints</title>
+
+    <!-- Bootstrap & CSS -->
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+<!-- Include User Header -->
+{% include 'user_header.html' %}
+
+<!-- Hero Section Start -->
+<div class="container-fluid bg-primary py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Send Your Complaint</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    Let us know your concerns and we’ll respond as soon as possible.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Section End -->
+
+<!-- Page Content -->
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Submit Your Complaint to Admin</h2>
+
+    <!-- Complaint Form -->
+    <form action="" method="post" class="mb-5">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="complaint" class="form-label">Enter your complaint:</label>
+            <textarea name="complaint" id="complaint" class="form-control" rows="5" placeholder="Type your complaint here..." required></textarea>
+        </div>
+        <button type="submit" name="submit" class="btn btn-primary">Send</button>
+    </form>
+
+    <!-- Complaints Table -->
+    <h4 class="mb-3">Your Submitted Complaints</h4>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Complaint</th>
+                    <th>Date & Time</th>
+                    <th>Reply</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in complaint %}
+                <tr>
+                    <td>{{ i.customer_id.first_name }}</td>
+                    <td>{{ i.Complaint }}</td>
+                    <td>{{ i.Datetime }}</td>
+                    <td>{{ i.Reply|default:"No reply yet" }}</td>
+                    <td>
+                        <a href="/myapp/complaint_delete/{{ i.id }}" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">No complaints found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Footer -->
+{% include 'footer.html' %}
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+
+</body>
+</html>

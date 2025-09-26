@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Messages</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+<!-- Include Navbar -->
+{% include 'user_header.html' %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-primary py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 text-center">
+                <h1 class="display-3 text-white mb-3">Message Users</h1>
+                <p class="fs-4 text-white mb-4">Select a user to start chatting.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Messaging List -->
+<div class="container my-5">
+    <div class="list-group shadow">
+        {% for i in customers %}
+            <a href="/myapp/message_box/{{ i.login_id }}/" class="list-group-item list-group-item-action">
+                <strong>{{ i.username }}</strong>
+            </a>
+        {% empty %}
+            <p class="text-center text-muted py-3">No users available for messaging.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Footer -->
+{% include 'footer.html' %}
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'Assets/js/main.js' %}"></script>
+
+</body>
+</html>

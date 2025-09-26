@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Package</title>
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+{% include 'user_header.html' %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-success py-5 mb-5 hero-header">
+    <div class="container py-5 text-center">
+        <h1 class="display-4 text-white">Customize Your Package</h1>
+        <p class="fs-5 text-white">Choose your destinations and make your trip unique</p>
+    </div>
+</div>
+
+<!-- Destination Cards -->
+<div class="container my-5">
+    <div class="row g-4">
+        {% for i in book %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <img src="/static/media/{{ i.Image }}" class="card-img-top" alt="{{ i.destination }}" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title text-success">{{ i.destination }}</h5>
+                    <p class="mb-1"><strong>Provider:</strong> {{ i.Tour_provider.provider_name }}</p>
+                    <p class="mb-1"><strong>Category:</strong> {{ i.Category.category_name }}</p>
+                    <p class="mb-1"><strong>Activities:</strong> {{ i.Activities }}</p>
+                    <p class="mb-1"><strong>Rate:</strong> ₹{{ i.Activities_rate }}</p>
+                    <p class="mb-1"><strong>Activity Description:</strong> {{ i.Activities_description }}</p>
+                    <p class="mb-1"><strong>Place Description:</strong> {{ i.Place_description }}</p>
+                    <p class="mb-1"><strong>Location:</strong> {{ i.Latitude }}, {{ i.Longitude }}</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <a href="/myapp/select_stay/{{ i.id }}/" class="btn btn-success w-100">Select Stay</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted">
+            No destinations available right now.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+<!-- JS -->
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+</body>
+</html>

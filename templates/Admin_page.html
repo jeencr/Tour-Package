@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="{% static 'Assets/img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'Assets/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Assets/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="{% static 'Assets/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template CSS -->
+    <link href="{% static 'Assets/css/style.css' %}" rel="stylesheet">
+
+    <style>
+        .hero-header {
+            background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('{% static "Assets/img/admin-dashboard-bg.jpg" %}');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'admin_header.html' %}
+
+<!-- Hero Section Start -->
+<div class="container-fluid bg-primary py-5 mb-5 hero-header">
+    <div class="container py-5">
+        <div class="row justify-content-center py-5">
+            <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Admin Dashboard</h1>
+                <p class="fs-4 text-white mb-4 animated slideInDown">
+                    Manage your platform with ease.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Hero Section End -->
+
+<div class="container my-5">
+    <h2 class="mb-4 text-center text-primary">Quick Actions</h2>
+    <div class="row g-4 justify-content-center">
+
+        <!-- Card for View Registered Users -->
+        <div class="col-md-6 col-lg-4">
+            <a href="user_info/" class="card-link">
+                <div class="card shadow-sm h-100 p-4 border-start border-primary border-4">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">View Registered Users</h5>
+                        <p class="card-text text-muted">Manage all user accounts.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Card for View Bookings -->
+        <div class="col-md-6 col-lg-4">
+            <a href="view_booking/" class="card-link">
+                <div class="card shadow-sm h-100 p-4 border-start border-success border-4">
+                    <div class="card-body text-center">
+                        <i class="fas fa-calendar-check fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">View Bookings</h5>
+                        <p class="card-text text-muted">Review and manage all bookings.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Card for View Complaints -->
+        <div class="col-md-6 col-lg-4">
+            <a href="view_complaint/" class="card-link">
+                <div class="card shadow-sm h-100 p-4 border-start border-warning border-4">
+                    <div class="card-body text-center">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title">View Complaints</h5>
+                        <p class="card-text text-muted">Address and resolve customer complaints.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Card for View Reviews -->
+        <div class="col-md-6 col-lg-4">
+            <a href="view_review/" class="card-link">
+                <div class="card shadow-sm h-100 p-4 border-start border-info border-4">
+                    <div class="card-body text-center">
+                        <i class="fas fa-star fa-3x text-info mb-3"></i>
+                        <h5 class="card-title">View Reviews</h5>
+                        <p class="card-text text-muted">Monitor and respond to user reviews.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Card for Manage Categories & Places -->
+        <div class="col-md-6 col-lg-4">
+            <a href="manage_cat/" class="card-link">
+                <div class="card shadow-sm h-100 p-4 border-start border-secondary border-4">
+                    <div class="card-body text-center">
+                        <i class="fas fa-sitemap fa-3x text-secondary mb-3"></i>
+                        <h5 class="card-title">Manage Categories</h5>
+                        <p class="card-text text-muted">Organize categories and places.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Card for Provider Info -->
+        <div class="col-md-6 col-lg-4">
+            <a href="provider_info/" class="card-link">
+                <div class="card shadow-sm h-100 p-4 border-start border-dark border-4">
+                    <div class="card-body text-center">
+                        <i class="fas fa-handshake fa-3x text-dark mb-3"></i>
+                        <h5 class="card-title">Provider Info & Requests</h5>
+                        <p class="card-text text-muted">Manage providers and their requests.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+    </div>
+</div>
+
+<div class="container text-center my-5">
+    <a href="/myapp/home/" class="btn btn-outline-danger btn-lg">Log Out</a>
+</div>
+
+{% include 'footer.html' %}
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Assets/js/main.js' %}"></script>
+</body>
+</html>
